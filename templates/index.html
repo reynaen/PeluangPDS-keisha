@@ -1,0 +1,19 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lab Peluang</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="/static/style.css"></head><body>
+<header><h1>Lab Peluang</h1><p>Jatuhkan 1.500 sampel dan lihat teorinya terbentuk.</p></header>
+<nav id="menu"></nav>
+<main>
+<section class="papan"><h2 id="judul"></h2><div id="rumus"></div>
+<form id="form"></form><p id="err" role="alert"></p>
+<canvas id="c" aria-label="Diagram distribusi dan simulasi"></canvas>
+<div class="kontrol"><button id="jalan">Jalankan simulasi</button><label>Kecepatan <input id="laju" type="range" min="1" max="30" value="6"></label><output id="stat"></output></div>
+<div id="hasil"></div></section>
+<section><h2>Pengerjaan bertahap</h2><ol id="steps"></ol><button id="next">Langkah berikutnya</button> <button id="all" class="polos">Tampilkan semua</button></section>
+<section><h2>Rangkuman dan studi kasus AI</h2><p id="riwayat">Belum ada hasil hitung.</p><button id="ai">Buat rangkuman dan soal</button><div id="keluar"></div></section>
+</main>
+<script>const META={{ meta|tojson }};</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="/static/app.js"></script></body></html>
