@@ -121,12 +121,17 @@ def ai():
         data=[{k:v for k,v in build(i["d"],i).items() if k in ("nama","jenis","params","x","f","le","ge","mean","var")} for i in items]
         prompt=("Kamu dosen statistika. Data hasil hitung (sudah benar, jangan diubah; ge berarti P(X>=x)): "+json.dumps(data)+
           '. Balas JSON: {"ringkasan": "rangkuman seluruh hasil beserta artinya", "soal": [{"cerita": "...", "pertanyaan": "...", "pembahasan": "langkah singkat"}]}. '
-          "Buat satu soal studi kasus per data, memakai parameter yang sama, bahasa Indonesia, teks biasa tanpa LaTeX.")
-        model=os.getenv("GEMINI_MODEL","gemini-flash-latest")
-        req=urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
-          json.dumps({"contents":[{"parts":[{"text":prompt}]}],"generationConfig":{"responseMimeType":"application/json"}}).encode(),
-          {"Content-Type":"application/json","x-goog-api-key":key})
-        with urllib.request.urlopen(req,timeout=90) as res: out=json.load(res)
+          "Buat soal studi kasus maksimal 3 (dari data terbaru), memakai parameter yang sama, bahasa Indonesia, teks biasa tanpa LaTeX.")
+        body=json.dumps({"contents":[{"parts":[{"text":prompt}]}],"generationConfig":{"responseMimeType":"application/json"}}).encode()
+        models=list(dict.fromkeys([os.getenv("GEMINI_MODEL","gemini-flash-latest"),"gemini-3.5-flash","gemini-3.6-flash","gemini-flash-lite-latest"]))
+        for i,model in enumerate(models):
+            req=urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+              body,{"Content-Type":"application/json","x-goog-api-key":key})
+            try:
+                with urllib.request.urlopen(req,timeout=40) as res: out=json.load(res)
+                break
+            except OSError as e:  # sibuk/timeout: coba model cadangan
+                if i==len(models)-1 or getattr(e,"code",503) not in (404,429,500,503,504): raise
         hasil=json.loads(out["candidates"][0]["content"]["parts"][0]["text"])
         return jsonify(ringkasan=hasil["ringkasan"], soal=hasil["soal"])
     except Exception as e:
